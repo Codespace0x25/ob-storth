@@ -1,0 +1,69 @@
+#+title: README
+#+author: Ivy Cox (codespace0x25)
+#+description: An Org Mode Babel binding for the Storth language
+#+language: en
+
+* ob-storth
+
+** In a nutshell
+
+This project allows you to use the Storth programming language inside Emacs Org Mode through Org Babel.
+
+It provides support for executing Storth source blocks directly from your Org documents.
+
+** Installation
+
+Currently, this package is not available on MELPA or ELPA. If the project becomes popular enough, I may submit it to one of them.
+
+For now, you will need to clone the repository yourself.
+
+First, add the package directory to your Emacs load path:
+
+#+begin_src emacs-lisp
+(add-to-list 'load-path
+             (expand-file-name "ob-storth" ivy-user-emacs-directory))
+#+end_src
+
+: This is from my setup, and you will have to just load the path how you would.
+
+Next, load the package:
+
+#+begin_src emacs-lisp
+(require 'ob-storth)
+#+end_src
+
+Then enable Storth in Org Babel:
+
+#+begin_src emacs-lisp
+(org-babel-do-load-languages
+ 'org-babel-load-languages
+ '((storth . t)))
+#+end_src
+
+If you already have an `org-babel-do-load-languages` configuration, you don't need to create another one. Simply add the following entry to your existing language list:
+
+#+begin_src emacs-lisp
+(storth . t)
+#+end_src
+
+
+** Usage
+
+You can execute Storth code blocks just like any other Org Babel language.
+
+#+begin_src storth :main yes :import "Prelude"
+print("Hello world\n");
+#+end_src
+
+#+RESULTS:
+: Hello world
+
+** Header arguments
+
+The following header arguments are supported:
+
+| Argument  | Description | defalt |
+|-----------+-------------+-------------|
+| `:main`    | Automatically wrap the block in a `main` function. | no |
+| `:import`  | Import Storth modules. | nil |
+
