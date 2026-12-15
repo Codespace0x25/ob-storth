@@ -177,7 +177,7 @@ and :import to specify imported modules."
 
       ;; Remove the entire temporary directory and its contents.
       (when (file-directory-p temp-dir)
-        (delete-directory temp-dir t)))
+        (delete-directory temp-dir t)))))
 
 (defun org-babel-prep-session:storth (_session _params)
   "Storth does not currently support Org-Babel sessions."
